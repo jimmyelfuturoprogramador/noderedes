@@ -1,1 +1,290 @@
-[]
+[
+    {
+        "id": "71f04c3e3d2aea35",
+        "type": "tab",
+        "label": "Pruebas1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "5e7ff5fb40afb399",
+        "type": "tab",
+        "label": "Coneccion",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "359665241883d56e",
+        "type": "debug",
+        "z": "71f04c3e3d2aea35",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "1ed9985832fbc441",
+        "type": "http in",
+        "z": "71f04c3e3d2aea35",
+        "name": "",
+        "url": "sensores/:temp/:hum",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 150,
+        "y": 140,
+        "wires": [
+            [
+                "359665241883d56e",
+                "d365b244dc0c8f8b"
+            ]
+        ]
+    },
+    {
+        "id": "f50d0e4230f919b3",
+        "type": "http response",
+        "z": "71f04c3e3d2aea35",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 710,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "9509d506b048dac4",
+        "type": "inject",
+        "z": "71f04c3e3d2aea35",
+        "name": "A",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "ASD",
+        "payload": "{\"msg\":\"As\"}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 300,
+        "wires": [
+            [
+                "e8b67e9bdb58117b"
+            ]
+        ]
+    },
+    {
+        "id": "e8b67e9bdb58117b",
+        "type": "http request",
+        "z": "71f04c3e3d2aea35",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "http://www.example.com",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 390,
+        "y": 300,
+        "wires": [
+            [
+                "40b4ae9e064a12ce"
+            ]
+        ]
+    },
+    {
+        "id": "40b4ae9e064a12ce",
+        "type": "debug",
+        "z": "71f04c3e3d2aea35",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 680,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "d365b244dc0c8f8b",
+        "type": "function",
+        "z": "71f04c3e3d2aea35",
+        "name": "function 1",
+        "func": "msg.payload = {\n    temperatura: msg.req.params.temp,\n    humedad: msg.req.params.hum\n};\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 80,
+        "wires": [
+            [
+                "f50d0e4230f919b3"
+            ]
+        ]
+    },
+    {
+        "id": "8a7d3dd3a2b52e54",
+        "type": "inject",
+        "z": "5e7ff5fb40afb399",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "A",
+        "payload": "{\"msg\":\"Hola\"}",
+        "payloadType": "json",
+        "x": 160,
+        "y": 120,
+        "wires": [
+            [
+                "f7e21668f069af06"
+            ]
+        ]
+    },
+    {
+        "id": "f7e21668f069af06",
+        "type": "http request",
+        "z": "5e7ff5fb40afb399",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "http://172.25.8.131:1881/sensores/23.8/89.7",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 350,
+        "y": 120,
+        "wires": [
+            [
+                "ade53eb227065756"
+            ]
+        ]
+    },
+    {
+        "id": "ade53eb227065756",
+        "type": "debug",
+        "z": "5e7ff5fb40afb399",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "5aa8cabd8b4f660c",
+        "type": "debug",
+        "z": "5e7ff5fb40afb399",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "999821cee5bada6f",
+        "type": "http in",
+        "z": "5e7ff5fb40afb399",
+        "name": "",
+        "url": "sensores/:temp/:hum",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 110,
+        "y": 260,
+        "wires": [
+            [
+                "5aa8cabd8b4f660c",
+                "5f7ad623cdf3a3e7"
+            ]
+        ]
+    },
+    {
+        "id": "eb3fba2fdca932cc",
+        "type": "http response",
+        "z": "5e7ff5fb40afb399",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 730,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "5f7ad623cdf3a3e7",
+        "type": "template",
+        "z": "5e7ff5fb40afb399",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "<!doctype html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Lectura de Sensores</title>\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <style>\n    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; }\n    body { background:#f4f6f8; margin:0; padding:2rem; }\n    .card {\n      max-width: 560px; margin: 0 auto; background:#fff; border-radius:14px;\n      box-shadow: 0 8px 24px rgba(0,0,0,.08); padding: 24px;\n    }\n    h1 { margin:0 0 8px; font-size: 1.4rem; }\n    .meta { color:#667085; font-size:.9rem; margin-bottom:16px; }\n    .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }\n    .metric {\n      background:#f9fafb; border:1px solid #e5e7eb; border-radius:10px; padding:16px;\n      text-align:center;\n    }\n    .label { color:#6b7280; font-size:.85rem; margin-bottom:6px; }\n    .value { font-size:2rem; font-weight:700; }\n    .ok { display:inline-block; margin-top:14px; padding:8px 14px; border-radius:999px;\n      background:#e8f5e9; color:#2e7d32; font-weight:600; font-size:.85rem; }\n    footer { text-align:center; color:#98a2b3; font-size:.85rem; margin-top:18px; }\n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>Lectura de Sensores</h1>\n    <div class=\"meta\">\n      Ruta: <code>/sensores/{{req.params.temp}}/{{req.params.hum}}</code><br>\n      Fecha: {{date}}\n    </div>\n\n    <div class=\"grid\">\n      <div class=\"metric\">\n        <div class=\"label\">Temperatura</div>\n        <div class=\"value\">{{req.params.temp}} °C</div>\n      </div>\n      <div class=\"metric\">\n        <div class=\"label\">Humedad</div>\n        <div class=\"value\">{{req.params.hum}} %</div>\n      </div>\n    </div>\n\n    <span class=\"ok\">OK • Servicio activo</span>\n    <footer>Node-RED • Demo GET de parámetros en URL</footer>\n  </div>\n</body>\n</html>\n",
+        "output": "str",
+        "x": 440,
+        "y": 220,
+        "wires": [
+            [
+                "eb3fba2fdca932cc"
+            ]
+        ]
+    }
+]
